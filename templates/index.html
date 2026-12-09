@@ -1,0 +1,270 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyDay — Личный кабинет</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Авторизация -->
+    <section class="auth" id="auth-section">
+
+        <div class="auth-card">
+
+            <h1>MyDay</h1>
+
+            <p class="subtitle">
+                Твой личный календарь и пространство для развития
+            </p>
+
+            <div class="auth-tabs">
+                <button id="login-tab" class="active">
+                    Вход
+                </button>
+
+                <button id="register-tab">
+                    Регистрация
+                </button>
+            </div>
+
+            <form id="auth-form">
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Имя пользователя"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    hidden
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Пароль"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Войти
+                </button>
+
+            </form>
+
+            <p id="auth-message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Личный кабинет -->
+    <main class="dashboard" id="dashboard" hidden>
+
+        <header class="header">
+
+            <div class="logo">
+                MyDay
+            </div>
+
+            <div class="header-right">
+
+                <span id="welcome-user"></span>
+
+                <button id="logout-button">
+                    Выйти
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <section class="welcome">
+
+            <div>
+                <h1>Добро пожаловать!</h1>
+
+                <p>
+                    Организуй свой день, следи за привычками
+                    и узнавай новое.
+                </p>
+            </div>
+
+            <div class="today">
+                <span>Сегодня</span>
+                <strong id="today-date"></strong>
+            </div>
+
+            <article class="card">
+                <h2>📖 История действий</h2>
+
+                <p>Твои последние действия в MyDay.</p>
+
+                <button id="load-history">
+                    Показать историю
+                </button>
+
+                <div id="history-list"></div>
+            </article>
+
+        </section>
+
+
+        <!-- Профиль -->
+        <section class="card profile-card">
+
+            <h2>Мой профиль</h2>
+
+            <form id="profile-form">
+
+                <label>Дата рождения</label>
+
+                <input
+                    type="date"
+                    id="birth-date"
+                >
+
+                <label>Интересы через запятую</label>
+
+                <input
+                    type="text"
+                    id="interests"
+                    placeholder="Python, спорт, технологии"
+                >
+
+                <button class="primary-button" type="submit">
+                    Сохранить профиль
+                </button>
+
+            </form>
+
+            <p id="profile-info"></p>
+
+        </section>
+
+
+        <!-- Основные разделы -->
+        <section class="grid">
+
+            <article class="card">
+
+                <h2>📅 Календарь</h2>
+
+                <p>Планируй свои события.</p>
+
+                <input type="date" id="event-date">
+
+                <input
+                    type="text"
+                    id="event-title"
+                    placeholder="Название события"
+                >
+
+                <button id="add-event">
+                    Добавить событие
+                </button>
+
+                <div id="events-list"></div>
+
+            </article>
+
+
+            <article class="card">
+
+                <h2>🎯 Привычки</h2>
+
+                <p>Формируй полезные привычки.</p>
+
+                <input
+                    type="text"
+                    id="habit-title"
+                    placeholder="Новая привычка"
+                >
+
+                <button id="add-habit">
+                    Добавить привычку
+                </button>
+
+                <div id="habits-list"></div>
+
+            </article>
+
+
+            <article class="card">
+
+                <h2>📰 Новости</h2>
+
+                <p>Новости по твоим интересам.</p>
+
+                <button id="refresh-news">
+                    Обновить новости
+                </button>
+
+                <div id="news-list"></div>
+
+            </article>
+
+
+            <article class="card">
+
+                <h2>🔮 Гороскоп</h2>
+
+                <input type="date" id="horoscope-date">
+
+                <button id="get-horoscope">
+                    Получить гороскоп
+                </button>
+
+                <div id="horoscope-result"></div>
+
+            </article>
+
+
+            <article class="card">
+
+                <h2>🃏 Карта Таро</h2>
+
+                <button id="get-tarot">
+                    Вытянуть карту
+                </button>
+
+                <div id="tarot-result"></div>
+
+            </article>
+
+
+            <article class="card">
+
+                <h2>🎲 Кубик</h2>
+
+                <button id="roll-dice">
+                    Бросить кубик
+                </button>
+
+                <div id="dice-result"></div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+</html>
